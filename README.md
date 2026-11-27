@@ -83,5 +83,25 @@ Moves matching emails to Trash without prompting, writing logs to console and op
 4. Daily scheduling with cron
 Example to run once a day at 08:00:
 ```bash
+
+
 0 8 * * * /path/to/gmail-old-email-cleanup/.venv/bin/python /path/to/gmail-old-email-cleanup/cleanup_old_emails.py --email your_account@gmail.com --token /path/to/gmail-old-email-cleanup/token.json --subject "Top News Today" --older-than 7d --force --log-file /path/to/gmail-old-email-cleanup/cleanup.log
 ```
+
+## CLI Options
+
+- **--email:** Target Gmail address to verify against the authenticated token (required).
+
+- **--token:** Path to token.json (default: token.json).
+
+- **--subject:** Subject prefix that matching emails must start with (required).
+
+- **--older-than:** Minimum age in Gmail search syntax, such as 7d, 30d, 6m, or 1y (default: 1y).
+
+- **--force:** Move matching emails to Trash without interactive confirmation.
+
+- **--dry-run:** Simulate execution without modifying the mailbox.
+
+- **--log-level:** Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL; default: INFO).
+
+- **--log-file:** Optional path to write log output to a file.
